@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Quiz Generator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Quizly bosh sahifasi">
+        <span class="brand-mark">Q</span>
+        <span>quizly</span>
+      </a>
+      <span class="build-note">Frontend preview <span class="status-dot"></span></span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">O'rganishni osonlashtiring</p>
+      <h1 id="page-title">Bilimingizni <em>sinab ko'ring.</em></h1>
+      <p class="intro-copy">Mavzuni tanlang, parametrlarni sozlang va o'zingizga mos quiz boshlang.</p>
+    </section>
+
+    <section class="setup-layout" aria-labelledby="setup-title">
+      <div class="setup-heading">
+        <span class="step-number">01</span>
+        <div>
+          <p class="section-kicker">Birinchi qadam</p>
+          <h2 id="setup-title">Quizni sozlang</h2>
+          <p>O'zingizga mos formatni tanlang. Qolganini keyinroq birgalikda quramiz.</p>
+        </div>
+      </div>
+
+      <form id="quiz-form" class="setup-form">
+        <label class="field field-wide" for="topic">
+          <span>Mavzu</span>
+          <input id="topic" name="topic" type="text" value="Frontend asoslari" placeholder="Masalan: HTML asoslari">
+        </label>
+        <fieldset class="field-group">
+          <legend>Qiyinlik darajasi</legend>
+          <div class="choice-row">
+            <label class="choice-card">
+              <input type="radio" name="difficulty" value="easy" checked>
+              <span><strong>Easy</strong><small>Boshlang'ich</small></span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="difficulty" value="medium">
+              <span><strong>Medium</strong><small>O'rta daraja</small></span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="difficulty" value="hard">
+              <span><strong>Hard</strong><small>Chuqurroq</small></span>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="field-group">
+          <legend>Savollar soni</legend>
+          <div class="choice-row count-row">
+            <label class="choice-card compact"><input type="radio" name="questionCount" value="5" checked><span><strong>5</strong><small>Tezkor</small></span></label>
+            <label class="choice-card compact"><input type="radio" name="questionCount" value="10"><span><strong>10</strong><small>Standart</small></span></label>
+            <label class="choice-card compact"><input type="radio" name="questionCount" value="15"><span><strong>15</strong><small>Chuqur</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field-group">
+          <legend>Tilni tanlang</legend>
+          <div class="language-row">
+            <label class="language-option"><input type="radio" name="language" value="uz" checked><span>UZ</span></label>
+            <label class="language-option"><input type="radio" name="language" value="ru"><span>RU</span></label>
+            <label class="language-option"><input type="radio" name="language" value="en"><span>EN</span></label>
+          </div>
+        </fieldset>
+        <button class="primary-button" type="submit"><span>Quiz yaratish</span><span aria-hidden="true">&#8594;</span></button>
+        <div id="quiz-status" class="form-status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="preview-states" aria-label="Keyingi interfeys holatlari" hidden>
+      <div class="state-preview loading-preview"><span class="loader" aria-hidden="true"></span><h2>Savollar tayyorlanmoqda...</h2><p>Tanlagan mavzuyingiz bo'yicha quiz yig'ilmoqda.</p></div>
+      <div class="state-preview quiz-preview"><p class="progress-label">Savol 2 / 10 <span>20%</span></p><div class="progress-track"><span></span></div><h2>HTML sahifasining asosiy tuzilmasini qaysi teg belgilaydi?</h2><div class="answer-grid"><button>A. &lt;style&gt;</button><button>B. &lt;body&gt;</button><button>C. &lt;html&gt;</button><button>D. &lt;script&gt;</button></div><button class="secondary-button">Keyingisi <span aria-hidden="true">&#8594;</span></button></div>
+      <div class="state-preview result-preview"><p class="section-kicker">Quiz yakunlandi</p><h2>Yaxshi natija!</h2><div class="score">80<span>%</span></div><p>8 ta to'g'ri, 2 ta noto'g'ri javob</p><button class="primary-button">Xatolarni ko'rish</button><button class="text-button">Yangi quiz</button></div>
+      <div class="state-preview review-preview"><p class="section-kicker">Xatolar tahlili</p><h2>Nimalarni yaxshilash mumkin?</h2><div class="review-answer"><span class="review-label">Savol 04</span><strong>Foydalanuvchi javobi: &lt;style&gt;</strong><strong class="correct">To'g'ri javob: &lt;html&gt;</strong><p>HTML elementi butun hujjatning ildiz elementi hisoblanadi.</p></div></div>
+      <div class="state-preview error-preview"><span class="message-icon">!</span><h2>Biror narsa xato ketdi</h2><p>Quizni yuklashda muammo yuz berdi. Qayta urinib ko'ring.</p><button class="secondary-button">Qayta urinish</button></div>
+      <div class="state-preview empty-preview"><span class="empty-icon">?</span><h2>Hali quiz yo'q</h2><p>Birinchi quizni yaratish uchun sozlamalarni kiriting.</p></div>
+    </section>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
